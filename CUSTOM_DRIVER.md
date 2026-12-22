@@ -1,4 +1,8 @@
-# AirPad Custom Windows HID Driver
+# AirPad Windows Input
+
+The current local bridge has a working keyboard/mouse mode: phone input is translated to Windows `SendInput` events. It supports games that accept keyboard and mouse controls, but it does not appear to Windows as a physical or virtual gamepad.
+
+## Future native gamepad mode
 
 The desktop controller must expose a real HID gamepad to Windows. This project intentionally does not depend on ViGEm or another virtual-gamepad package.
 

@@ -1,33 +1,22 @@
 # AirPad Controller
 
-AirPad is a phone-first controller interface prototype for Windows gaming. The project is under active development and does **not yet send input to games**.
+AirPad is a phone-first controller for sending input from a phone to Windows over your local Wi-Fi. Its current desktop bridge translates the phone controls into keyboard and mouse input for games that accept those inputs.
 
 ![AirPad controller interface in phone landscape](screenshots/controller.png)
 
-*Phone-first controller UI preview; the Windows game-input driver is not implemented yet.*
+*AirPad phone controller interface.*
 
 ## Public UI preview
 
-The static interface is published at <https://sukuna07pro.github.io/airpad-controller/>. This is a visual preview only; it does not connect to a Windows PC or control games.
+The static interface is published at <https://sukuna07pro.github.io/airpad-controller/>. GitHub Pages is a visual preview only; use the local PC server below to send input.
 
 ## Current status
 
-### Available
-
-- Phone-friendly controller interface served from a Windows PC over Wi-Fi
-- Dual virtual sticks, face buttons, D-pad and shoulder controls
-- Story, FPS and racing layout selections
-- Sensitivity and dead-zone controls
-- Browser vibration feedback where supported
-- Fullscreen control and a PWA manifest
-
-### Not implemented yet
-
-- Custom Windows HID/virtual-gamepad driver and native bridge
-- Game input: games cannot currently read the phone's controller state
-- Bluetooth controller mode
-- Game rumble or DualSense-style adaptive haptics
-- Actual per-profile button remapping (the profile cards currently select UI presets)
+- The local server accepts input only from one phone paired with the code printed in its terminal.
+- Left stick maps to WASD; right stick moves the mouse.
+- A/B/X/Y map to Space/E/R/Q; D-pad maps to arrow keys; Select/Start map to Escape/Enter; LT/RT map to right/left mouse buttons.
+- Windows receives normal synthetic keyboard and mouse events. Games must support keyboard/mouse input and accept Windows' input injection.
+- A native Xbox/HID virtual gamepad, Bluetooth mode, game rumble, and per-profile remapping are not implemented.
 
 ## Run locally on Windows
 
@@ -40,7 +29,11 @@ py server.py
 
 Find the PC's Wi-Fi IPv4 address with `ipconfig`, then open `http://YOUR-PC-IP:3000` on a phone connected to the same Wi-Fi. Allow Python through Windows Firewall on the appropriate network if prompted.
 
+The server terminal prints an 8-character pairing code. On the phone, open Settings, enter that code, and tap **Connect phone**. Keep the game focused on the PC while playing. Disconnect from the phone when finished.
+
 The bridge runs only while `py server.py` is running. Closing its terminal or shutting down the PC stops it. Publishing this source to GitHub does not host or run the bridge. Keeping it running after sign-out or reboot will require installing a Windows service/startup task; remote access will need a separate secure hosting/relay design.
+
+Some games ignore synthetic input, require elevated permissions, use exclusive/raw input, or prohibit input injection in their anti-cheat rules. Use AirPad only with games that permit it; this bridge is not a way to bypass anti-cheat. Because input goes to the currently focused app, avoid typing or switching apps while connected.
 
 ## PWA and fullscreen
 
@@ -49,7 +42,8 @@ The manifest requests fullscreen display when installed. Browser installation an
 ## Security and network notes
 
 - The local server listens on all network interfaces at port 3000 so a phone on the LAN can reach it.
-- It has no authentication or TLS. Use it only on a trusted local network; do not expose or port-forward it to the public internet.
+- Pairing uses a random code generated at each server start. Use it only on a trusted local network; do not expose or port-forward the server to the public internet.
+- The connection has no TLS. Do not use it on untrusted Wi-Fi.
 - Standard browser Bluetooth cannot register this page as a general-purpose Windows HID controller.
 
 ## GitHub Pages deployment
