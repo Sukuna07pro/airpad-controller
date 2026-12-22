@@ -1,0 +1,9 @@
+{
+  "name": "AirPad Controller",
+  "short_name": "AirPad",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#090a0f",
+  "theme_color": "#090a0f",
+  "orientation": "landscape"
+}
