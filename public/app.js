@@ -1,4 +1,5 @@
-const socket = window.io ? io() : null;
+const isGithubPages = location.hostname.endsWith("github.io");
+const socket = !isGithubPages && window.io ? io() : null;
 
 const state = {
   leftX: 0, leftY: 0, rightX: 0, rightY: 0,
@@ -64,9 +65,9 @@ fullscreenButton.addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", syncFullscreenButton);
 syncFullscreenButton();
 
-function setStatus(connected, message) {
+function setStatus(connected, message, preview = false) {
   statusText.textContent = message;
-  statusDot.className = `status-dot ${connected ? "connected" : "error"}`;
+  statusDot.className = `status-dot ${connected ? "connected" : preview ? "preview" : "error"}`;
 }
 
 if (socket) {
@@ -77,7 +78,7 @@ if (socket) {
     if (hapticsInput.checked && navigator.vibrate) navigator.vibrate(pattern);
   });
 } else {
-  setStatus(false, "Offline preview");
+  setStatus(false, isGithubPages ? "UI preview only" : "Offline preview", isGithubPages);
 }
 
 function setStick(element, side, clientX, clientY) {
@@ -350,9 +351,9 @@ $("#deadZoneValue").textContent = `${deadZoneInput.value}%`;
 loadProfile();
 
 setInterval(() => {
-  if (socket) socket.emit("controller_state", state);
+  if (socket && socket.connected) socket.emit("controller_state", state);
 }, 16);
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
 }

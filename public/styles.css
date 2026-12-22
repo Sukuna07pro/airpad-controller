@@ -45,6 +45,7 @@ button { cursor: pointer; }
 .status-dot { width:7px; height:7px; border-radius:50%; background:#f1b76b; box-shadow:0 0 12px #f1b76b; }
 .status-dot.connected { background:var(--green); box-shadow:0 0 12px var(--green); }
 .status-dot.error { background:#ef6c7b; box-shadow:0 0 12px #ef6c7b; }
+.status-dot.preview { background:var(--accent); box-shadow:0 0 12px var(--accent); }
 .signal-bars { height:12px; display:flex; align-items:flex-end; gap:2px; margin-left:2px; }
 .signal-bars i { width:2px; border-radius:2px; background:#74798a; }
 .signal-bars i:nth-child(1){height:5px}.signal-bars i:nth-child(2){height:8px}.signal-bars i:nth-child(3){height:11px}
