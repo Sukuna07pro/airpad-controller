@@ -14,6 +14,7 @@ async def index(request):
 
 app.router.add_get("/", index)
 app.router.add_static("/static/", Path(__file__).parent / "public", show_index=False)
+app.router.add_static("/", Path(__file__).parent / "public", show_index=False)
 
 
 @sio.event

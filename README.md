@@ -2,6 +2,14 @@
 
 AirPad is a phone-first controller interface prototype for Windows gaming. The project is under active development and does **not yet send input to games**.
 
+![AirPad controller interface in phone landscape](screenshots/controller.png)
+
+*Phone-first controller UI preview; the Windows game-input driver is not implemented yet.*
+
+## Public UI preview
+
+The static interface is published at <https://sukuna07pro.github.io/airpad-controller/>. This is a visual preview only; it does not connect to a Windows PC or control games.
+
 ## Current status
 
 ### Available
@@ -43,3 +51,7 @@ The manifest requests fullscreen display when installed. Browser installation an
 - The local server listens on all network interfaces at port 3000 so a phone on the LAN can reach it.
 - It has no authentication or TLS. Use it only on a trusted local network; do not expose or port-forward it to the public internet.
 - Standard browser Bluetooth cannot register this page as a general-purpose Windows HID controller.
+
+## GitHub Pages deployment
+
+Pushes to `main` deploy the `public/` folder as a static UI preview using the workflow in `.github/workflows/pages.yml`. The Python bridge and future Windows HID driver are not hosted by GitHub Pages.
