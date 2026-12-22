@@ -1,4 +1,4 @@
-const CACHE = "airpad-v3";
+const CACHE = "airpad-v4";
 const ASSETS = ["./", "./styles.css", "./app.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

@@ -93,6 +93,13 @@
       <input id="deadZone" class="range" type="range" min="0" max="30" value="10">
       <div class="toggle-row"><div><strong>Haptics</strong><span>Phone vibration feedback</span></div><label class="switch"><input id="haptics" type="checkbox" checked><i></i></label></div>
       <div class="toggle-row"><div><strong>Motion aim</strong><span>Use phone tilt for right stick</span></div><label class="switch"><input id="motionAim" type="checkbox"><i></i></label></div>
+      <div class="pairing">
+        <label for="pairingCode">Connect to your PC</label>
+        <span>Run <code>py server.py</code> on your PC, then enter its 8-character pairing code.</span>
+        <input id="pairingCode" type="text" inputmode="text" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="PAIRING CODE">
+        <button id="connectButton" class="primary-button" type="button">Connect phone</button>
+        <small>Left stick: WASD · Right stick: mouse · A: Space · B: E · X: R · Y: Q · Triggers: mouse buttons</small>
+      </div>
       <button id="editLayout" class="primary-button"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Reposition controls</span></button>
       <button id="resetSettings" class="secondary-button">Reset settings</button>
     </section>

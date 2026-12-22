@@ -1,5 +1,7 @@
 const isGithubPages = location.hostname.endsWith("github.io");
-const socket = !isGithubPages && window.io ? io() : null;
+const socket = !isGithubPages && window.io
+  ? io({ autoConnect: false, reconnection: false })
+  : null;
 
 const state = {
   leftX: 0, leftY: 0, rightX: 0, rightY: 0,
@@ -19,6 +21,8 @@ const profileDrawer = $("#profileDrawer");
 const settingsDrawer = $("#settingsDrawer");
 const editBar = $("#editBar");
 const fullscreenButton = $("#fullscreenButton");
+const pairingCodeInput = $("#pairingCode");
+const connectButton = $("#connectButton");
 const toast = $("#toast");
 let toastTimeout;
 
@@ -71,15 +75,45 @@ function setStatus(connected, message, preview = false) {
 }
 
 if (socket) {
-  socket.on("connect", () => setStatus(true, "Phone linked"));
-  socket.on("disconnect", () => setStatus(false, "Disconnected"));
+  socket.on("connect", () => {
+    connectButton.textContent = "Disconnect phone";
+    setStatus(true, "Phone linked — keyboard/mouse mode");
+    closeDrawers();
+  });
+  socket.on("disconnect", () => {
+    connectButton.textContent = "Connect phone";
+    setStatus(false, "Disconnected");
+  });
+  socket.on("connect_error", () => setStatus(false, "Pairing failed — check code"));
   socket.on("bridge_status", (status) => setStatus(status.connected, status.message));
   socket.on("haptic", (pattern) => {
     if (hapticsInput.checked && navigator.vibrate) navigator.vibrate(pattern);
   });
+  setStatus(false, "Enter PC code in Settings");
 } else {
   setStatus(false, isGithubPages ? "UI preview only" : "Offline preview", isGithubPages);
 }
+
+connectButton.addEventListener("click", () => {
+  if (!socket) {
+    showToast("Open AirPad from the PC server address to connect.");
+    return;
+  }
+  if (socket.connected) {
+    socket.disconnect();
+    return;
+  }
+
+  const code = pairingCodeInput.value.trim();
+  if (!/^[a-f\d]{8}$/i.test(code)) {
+    showToast("Enter the 8-character code shown in the PC server window.");
+    pairingCodeInput.focus();
+    return;
+  }
+  socket.auth = { code: code.toLowerCase() };
+  setStatus(false, "Connecting to PC");
+  socket.connect();
+});
 
 function setStick(element, side, clientX, clientY) {
   const rect = element.querySelector(".stick-ring").getBoundingClientRect();
